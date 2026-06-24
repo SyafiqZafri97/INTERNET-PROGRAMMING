@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Event History</title>
+</head>
+<body>
+
+<h2>Event History</h2>
+
+<table border="1">
+
+<tr>
+
+    <th>Event Type</th>
+    <th>Description</th>
+    <th>Date Time</th>
+
+</tr>
+
+<tr th:each="history : ${histories}">
+
+    <td th:text="${history.eventType}"></td>
+
+    <td th:text="${history.description}"></td>
+
+    <td th:text="${history.eventTime}"></td>
+
+</tr>
+
+</table>
+
+</body>
+</html>

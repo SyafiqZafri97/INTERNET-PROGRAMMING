@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Profile</title>
+</head>
+<body>
+
+<h2>My Profile</h2>
+
+<form th:action="@{/counsellor/update}"
+      th:object="${user}"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden"
+           th:field="*{userId}">
+
+    <div th:if="${user.profilePicture} != null">
+        <img th:src="@{/resources/images/profiles/{file}(file=${user.profilePicture})}"
+             alt="Profile picture"
+             width="120">
+        <br><br>
+    </div>
+
+    <label>Profile Picture</label>
+    <input type="file" name="profilePictureFile" accept="image/*">
+
+    <br><br>
+
+    Full Name
+
+    <input type="text"
+           th:field="*{fullName}">
+
+    <br><br>
+
+    Email
+
+    <input type="email"
+           th:field="*{email}">
+
+    <br><br>
+
+    Phone Number
+
+    <input type="text"
+           th:field="*{phoneNumber}">
+
+    <br><br>
+
+    <button type="submit">
+
+        Update
+
+    </button>
+
+</form>
+
+<br>
+
+<a th:href="@{/student/delete-account}">
+    Delete Account
+</a>
+
+</body>
+</html>

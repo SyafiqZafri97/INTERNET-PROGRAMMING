@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit User</title>
+</head>
+<body>
+
+<h2>Edit User</h2>
+
+<form th:action="@{/admin/update-user}"
+      th:object="${user}"
+      method="post"
+      enctype="multipart/form-data">
+
+    <input type="hidden"
+           th:field="*{userId}">
+
+    <div th:if="${user.profilePicture} != null">
+        <img th:src="@{/resources/images/profiles/{file}(file=${user.profilePicture})}"
+             alt="Profile picture"
+             width="120">
+        <br><br>
+    </div>
+
+    <label>Profile Picture</label>
+    <input type="file" name="profilePictureFile" accept="image/*">
+
+    <br><br>
+
+    Username
+
+    <input type="text"
+           th:field="*{username}">
+
+    <br><br>
+
+    Full Name
+
+    <input type="text"
+           th:field="*{fullName}">
+
+    <br><br>
+
+    Email
+
+    <input type="email"
+           th:field="*{email}">
+
+    <br><br>
+
+    Phone Number
+
+    <input type="text"
+           th:field="*{phoneNumber}">
+
+    <br><br>
+
+    Role
+
+    <select th:field="*{role}">
+        <option value="STUDENT">Student</option>
+        <option value="COUNSELLOR">Counsellor</option>
+        <option value="ADMIN">Admin</option>
+    </select>
+
+    <br><br>
+
+    Status
+
+    <select th:field="*{status}">
+        <option value="PENDING">Pending</option>
+        <option value="ACTIVE">Active</option>
+        <option value="DELETED">Deleted</option>
+    </select>
+
+    <br><br>
+
+    Email Verified
+
+    <input type="checkbox"
+           th:field="*{emailVerified}">
+
+    <br><br>
+
+    <button type="submit">
+
+        Save
+
+    </button>
+
+</form>
+
+</body>
+</html>

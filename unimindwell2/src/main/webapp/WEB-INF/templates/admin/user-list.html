@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User List</title>
+</head>
+<body>
+
+<h2>User List</h2>
+
+<p>
+    <a th:href="@{/admin/dashboard}">Back to Dashboard</a>
+</p>
+
+<table border="1">
+
+<tr>
+
+    <th>ID</th>
+    <th>Username</th>
+    <th>Role</th>
+    <th>Status</th>
+    <th>Email Verified</th>
+    <th>Action</th>
+
+</tr>
+
+<tr th:each="user : ${users}">
+
+    <td th:text="${user.userId}"></td>
+
+    <td th:text="${user.username}"></td>
+
+    <td th:text="${user.role}"></td>
+
+    <td th:text="${user.status}"></td>
+
+    <td th:text="${user.emailVerified}"></td>
+
+    <td>
+
+        <a th:href="@{/admin/edit-user/{id}(id=${user.userId})}">
+            Edit
+        </a>
+
+        |
+
+        <a th:href="@{/admin/delete-user/{id}(id=${user.userId})}">
+            Delete
+        </a>
+
+        <span th:if="${user.status == 'PENDING'}">
+            |
+            <a th:href="@{/admin/activate-user/{id}(id=${user.userId})}">
+                Activate
+            </a>
+        </span>
+
+    </td>
+
+</tr>
+
+</table>
+
+<p>
+    <a th:href="@{/admin/dashboard}">Back to Dashboard</a>
+</p>
+
+</body>
+</html>
